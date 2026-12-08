@@ -1,10 +1,11 @@
 #!/bin/bash
 
 #=================================================
-# OONI Probe install — static binary + systemd timer
+# IMPORT GENERIC HELPERS
 #=================================================
-source /usr/share/yunohost/helpers
 
+source _common.sh
+source /usr/share/yunohost/helpers
 
 # Download the official static binary (pinned version, checksum-verified)
 ynh_script_progression "Setting up OONI Probe binary..."
@@ -38,5 +39,9 @@ if [ -f "$YNH_APP_BASEDIR/doc/ooniprobe.png" ]; then
     cp "$YNH_APP_BASEDIR/doc/ooniprobe.png" "/usr/share/yunohost/applogos/$app.png"
     yunohost user permission update "$app.main" --logo "/usr/share/yunohost/applogos/$app.png" || true
 fi
+
+#=================================================
+# END OF SCRIPT
+#=================================================
 
 ynh_script_progression "OONI Probe installation is completed!"

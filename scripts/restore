@@ -1,4 +1,11 @@
 #!/bin/bash
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+# Keep this path for calling _common.sh inside the execution's context of backup and restore scripts
+source ../settings/scripts/_common.sh
 source /usr/share/yunohost/helpers
 
 ynh_script_progression "Restoring OONI Probe config..."
@@ -19,3 +26,9 @@ ynh_restore "/etc/systemd/system/$app.timer"
 systemctl daemon-reload
 systemctl enable "$app.timer" --quiet
 systemctl restart "$app.timer"
+
+#=================================================
+# END OF SCRIPT
+#=================================================
+
+ynh_script_progression "OONI Probe restoration is completed!"

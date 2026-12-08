@@ -1,4 +1,10 @@
 #!/bin/bash
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+source _common.sh
 source /usr/share/yunohost/helpers
 
 ynh_script_progression "Refreshing OONI Probe config and timer..."
@@ -25,3 +31,9 @@ if [ -f "$YNH_APP_BASEDIR/doc/ooniprobe.png" ]; then
     cp "$YNH_APP_BASEDIR/doc/ooniprobe.png" "/usr/share/yunohost/applogos/$app.png"
     yunohost user permission update "$app.main" --logo "/usr/share/yunohost/applogos/$app.png" || true
 fi
+
+#=================================================
+# END OF SCRIPT
+#=================================================
+
+ynh_script_progression "OONI Probe upgrade is completed!"
